@@ -1,0 +1,8 @@
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+iosApp/ME.xcodeproj/
+iosApp/build/
+.DS_Store

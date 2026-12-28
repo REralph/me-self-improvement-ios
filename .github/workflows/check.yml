@@ -1,0 +1,98 @@
+name: Check
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**'] # words and pictures need no build
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    name: Tests and pictures (desktop build)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --no-daemon --continue :app:desktopTest
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: desktop
+          path: |
+            app/build/pictures
+            app/build/test-results/desktopTest/*.xml
+
+  compile:
+    name: Compile for the iPhone
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env: { IPHONE: 1 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --no-daemon --continue :app:compileKotlinIosArm64 :app:compileTestKotlinIosSimulatorArm64
+
+  tests:
+    name: Tests on an iPhone simulator
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew --no-daemon --continue :app:iosSimulatorArm64Test
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: iphone-tests
+          path: app/build/test-results/iosSimulatorArm64Test/*.xml
+
+  pictures:
+    name: Run it on a simulated iPhone
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: which xcodegen || brew install xcodegen
+      - name: Make the Xcode project
+        run: cd iosApp && xcodegen
+      - name: Start it with made-up records and photograph every tab
+        run: iosApp/screenshots.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: iphone-pictures
+          path: |
+            iosApp/build/screenshots
+            iosApp/build/*.log
+
+  app:
+    name: iPhone app
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: which xcodegen || brew install xcodegen
+      - name: Make the Xcode project
+        run: cd iosApp && xcodegen
+      - name: Build for an iPhone
+        run: iosApp/make-ipa.sh
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: iphone-app
+          path: |
+            iosApp/build/*.ipa
+            iosApp/build/*.log

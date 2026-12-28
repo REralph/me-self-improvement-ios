@@ -1,0 +1,48 @@
+# The Xcode project, written down: `xcodegen` makes ME.xcodeproj from this.
+name: ME
+options:
+  deploymentTarget: { iOS: "16.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targets:
+  ME:
+    type: application
+    platform: iOS
+    sources: [ME]
+    info:
+      path: ME/Info.plist
+      properties:
+        CFBundleDisplayName: ME
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CADisableMinimumFrameDurationOnPhone: true # lets the screens move at 120 a second where the iPhone can
+        UIFileSharingEnabled: true # the records can be seen and copied in the Files app
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.reralph.me
+        TARGETED_DEVICE_FAMILY: "1" # an iPad shows it the size of a phone
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FRAMEWORK_SEARCH_PATHS: $(SRCROOT)/../app/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: [$(inherited), -framework, MeApp]
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+    preBuildScripts:
+      - name: Build the Kotlin code
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :app:embedAndSignAppleFrameworkForXcode
+schemes:
+  ME:
+    build: { targets: { ME: all } }
+    run: { config: Debug }
+    archive: { config: Release }
