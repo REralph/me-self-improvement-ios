@@ -51,13 +51,15 @@ Everything you record stays on the iPhone, in one file you can copy in the Files
 There is no App Store version. `ME.ipa` in the [latest release](https://github.com/REralph/me-self-improvement-ios/releases/latest)
 can be put on an iPhone (iOS 16 or newer) from a computer:
 
-1. Install [Sideloadly](https://sideloadly.io) on a Windows PC or a Mac, and connect the iPhone with its cable.
+1. Install [Sideloadly](https://sideloadly.io) on a Windows PC or a Mac, and connect the iPhone with its cable. On Windows it
+   also needs iTunes and iCloud from Apple's website, not the Microsoft Store ones ([its FAQ](https://sideloadly.io/faq) has the links).
 2. Open `ME.ipa` in Sideloadly, sign in with your Apple ID and press **Start**.
 3. On the iPhone, switch on **Settings › Privacy & Security › Developer Mode**, then trust your Apple ID under
    **Settings › General › VPN & Device Management**.
 
-With a free Apple ID, Apple makes the app stop after **7 days**: do the same again to renew it, and your records stay. With a
-Mac you can also build it yourself, see below. So far it has been tested on simulated iPhones only.
+With a free Apple ID, Apple makes the app stop after **7 days**. Sideloadly can renew it by itself while the iPhone is connected
+(its automatic refresh), or do the same again; your records stay. With a Mac you can also build it yourself, see below. So far it
+has been tested on simulated iPhones only.
 
 ## Under the hood
 
