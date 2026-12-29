@@ -15,15 +15,15 @@ This is the **iPhone** app. There are also [ME for Android](https://github.com/R
 <table>
   <tr>
     <th width="25%">Calendar and to-do list</th>
+    <th width="25%">Skin care and vitamins</th>
     <th width="25%">Vitality score</th>
     <th width="25%">Dream recorder</th>
-    <th width="25%">The year</th>
   </tr>
   <tr>
     <td width="25%"><img src="docs/screenshots/calendar.png" width="180" alt="The month with each day's habits and points, the to-do list and tonight's skin care"></td>
+    <td width="25%"><img src="docs/screenshots/schedulers.png" width="180" alt="Tonight's skin care between yesterday's and tomorrow's, and the day's vitamins by the time to take them"></td>
     <td width="25%"><img src="docs/screenshots/vitality.png" width="180" alt="How long since each habit, and today's points so far"></td>
     <td width="25%"><img src="docs/screenshots/dreams.png" width="180" alt="A list of recorded dreams"></td>
-    <td width="25%"><img src="docs/screenshots/life.png" width="180" alt="Every day of the year in its habits' colours"></td>
   </tr>
 </table>
 
@@ -40,7 +40,7 @@ This is the **iPhone** app. There are also [ME for Android](https://github.com/R
 - **Dream recorder.** Write a dream down before it fades, keep drafts and search old ones.
 - **Vitality score.** Each day is worth 100 points from vitamins, skin care, chores and habits, with bonus points on top. The
   card shows where points were lost and what to change.
-- **The long view.** The whole year as one coloured table of days, and a whole life as a grid of months.
+- **The long view.** [The whole year](docs/screenshots/life.png) as one coloured table of days, and a whole life as a grid of months.
 
 Not here yet, but in the Android app: the gym log, work shifts, the voice assistant and the link with the Windows app.
 
