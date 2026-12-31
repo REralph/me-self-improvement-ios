@@ -41,8 +41,19 @@ targets:
         script: |
           cd "$SRCROOT/.."
           ./gradlew :app:embedAndSignAppleFrameworkForXcode
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: ME }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.reralph.me.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
 schemes:
   ME:
     build: { targets: { ME: all } }
     run: { config: Debug }
+    test: { config: Debug, targets: [UITests] }
     archive: { config: Release }

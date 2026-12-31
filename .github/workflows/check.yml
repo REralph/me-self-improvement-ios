@@ -1,8 +1,8 @@
 name: Check
 on:
   push:
-    branches: [main]
-    paths-ignore: ['**.md', 'docs/**'] # words and pictures need no build
+    branches: [main, update] # a change is tried on `update` first
+    paths-ignore: ['**.md', 'docs/**', 'iosApp/UITests/**'] # words and pictures need no build
   workflow_dispatch:
 permissions:
   contents: read

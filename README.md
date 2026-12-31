@@ -73,7 +73,8 @@ has been tested on simulated iPhones only.
 - **Records in one file.** The same questions the Android app asks its Room database are answered from a JSON file, which is
   replaced in one step, so it is never left half written.
 - **Tested on every push by GitHub Actions**: over 600 tests on Linux and again on a simulated iPhone, which then starts the
-  app and takes the pictures above.
+  app and takes the pictures above. Before a change goes out, one more test taps and types its way through the app, closes it
+  and checks that everything is still there.
 
 **Built with:** Kotlin Multiplatform, Compose Multiplatform, Material 3, coroutines and Flow, kotlinx.serialization, SwiftUI,
 UserNotifications, XcodeGen, GitHub Actions.

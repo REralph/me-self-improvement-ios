@@ -1,0 +1,35 @@
+name: Everyday use
+on:
+  push:
+    branches: [update] # where a change is tried before it goes to main
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  use:
+    name: ${{ matrix.what }}
+    runs-on: macos-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { what: An event and a dream are kept, tests: testAnEventIsKept testADreamIsKept }
+          - { what: A task and a ticked vitamin are kept, tests: testATaskThatComesBackIsKept testATickedVitaminStaysTicked }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v6
+      - run: which xcodegen || brew install xcodegen
+      - name: Make the Xcode project
+        run: cd iosApp && xcodegen
+      - name: Tap and type through the app, close it and look again
+        run: iosApp/use-it.sh ${{ matrix.tests }}
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: everyday-${{ strategy.job-index }}
+          path: |
+            iosApp/build/*.log
+            iosApp/build/used
