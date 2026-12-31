@@ -151,7 +151,7 @@ fun EventDialog(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
-            Column(modifier = Modifier.verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
+            Column(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(top = 8.dp)) {
                 DevId("0.5", "Add Event")
                 TextField(
                     value = title,

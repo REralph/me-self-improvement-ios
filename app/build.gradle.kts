@@ -61,7 +61,10 @@ kotlin {
         }
         val desktopTest by getting {
             kotlin.srcDirs("src/sharedTest/kotlin", "src/platformTest/kotlin", javaTimeCopy)
-            dependencies { implementation(kotlin("test-junit")) }
+            dependencies {
+                implementation(kotlin("test-junit"))
+                implementation("org.jetbrains.compose.ui:ui-test-junit4:1.12.1") // presses the buttons
+            }
         }
         if (iPhone) {
             iosMain { kotlin.srcDirs("src/shared/kotlin", "src/platform/kotlin") }

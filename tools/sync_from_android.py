@@ -107,6 +107,9 @@ PATCHES = {
             while (sheets.size > MAX_SHEETS) sheets.remove(sheets.keys.first()) // the one unused for longest
         }"""),
     ],
+    # These two pages are taller than an iPhone, and their Cancel and Save were left without any room: now the middle gives way instead.
+    **{f"ui/calendar/{n}.kt": [sub("(modifier = Modifier.verticalScroll(rememberScrollState())", "(modifier = Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())")]
+       for n in ("EventDialog", "TaskDialog")},
     # The iPhone's letters are wider: on most models today's number and its points only fit side by side without the small "pts".
     "ui/calendar/DayCellBody.kt": [sub("internal val DAY_CELL_NARROW_WIDTH: Dp = 42.dp", "internal val DAY_CELL_NARROW_WIDTH: Dp = 58.dp")],
     # The training days come from the workout habit: this app has no gym page yet.
